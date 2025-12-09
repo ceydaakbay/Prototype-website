@@ -1,0 +1,191 @@
+/*base*/
+
+:root {
+  --mc-blue: #2E4A62;
+  --mc-green: #2F6B5A;
+  --mc-gold: #D1A947;
+  --mc-bg: #F5F5F3;
+  --mc-text: #2B2B2B;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--mc-text);
+  background-color: var(--mc-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*skiplink*/
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #fff;
+  color: var(--mc-blue);
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  box-shadow: 0 0 0 3px var(--mc-gold);
+}
+
+/*navs*/
+
+.main-nav {
+  background-color: var(--mc-blue);
+}
+.main-nav .navbar-brand,
+.main-nav .nav-link {
+  color: #ffffff;
+}
+.main-nav .nav-link.active,
+.main-nav .nav-link:focus,
+.main-nav .nav-link:hover {
+  color: var(--mc-gold);
+}
+
+/*hero*/
+
+.hero {
+  position: relative;
+}
+.hero-slide {
+  height: 360px;
+  background-size: cover;
+  background-position: center;
+}
+.hero-slide-1 {
+  background-image: url("img/mountain.jpg");
+}
+.hero-slide-2 {
+  background-image: url("img/flag.jpg");
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.25)
+  );
+  pointer-events: none;
+}
+.hero-text {
+  max-width: 32rem;
+  position: relative;
+  z-index: 2;
+}
+
+/*alt bg*/
+
+.bg-light-alt {
+  background-color: #ffffff;
+}
+
+/*heading*/
+
+.section-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--mc-blue);
+}
+
+/*card links*/
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+}
+.card-link:hover,
+.card-link:focus {
+  transform: translateY(-2px);
+  border-color: var(--mc-green);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+/*buttons*/
+.btn-primary {
+  background-color: var(--mc-green);
+  border-color: var(--mc-green);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #255446;
+  border-color: #255446;
+}
+
+/*banner - interior*/
+
+.section-banner {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+}
+.banner-government {
+  background-image: url("img/office.jpg");
+}
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.35)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+.section-banner .container,
+.section-banner .text-white {
+  position: relative;
+  z-index: 2;
+}
+
+/*footer*/
+
+.footer-main {
+  background-color: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+.footer-link {
+  text-decoration: none;
+  color: var(--mc-blue);
+  font-size: 0.875rem;
+}
+.footer-link:hover,
+.footer-link:focus {
+  text-decoration: underline;
+}
+
+/*utility*/
+
+main {
+  flex: 1 0 auto;
+}
+
+/*mobile*/
+
+@media (max-width: 575.98px) {
+  .hero-slide {
+    height: 260px;
+  }
+  .section-banner {
+    height: 180px;
+  }
+}
